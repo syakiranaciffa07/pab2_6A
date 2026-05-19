@@ -1,9 +1,13 @@
+import 'package:flutter/services.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import '../services/fcm_service.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import '../models/note.dart';
 import '../services/note_service.dart';
 import '../widgets/note_dialog.dart';
+
 
 class NoteListScreen extends StatefulWidget {
   const NoteListScreen({super.key});
@@ -14,6 +18,7 @@ class NoteListScreen extends StatefulWidget {
 
 class _NoteListScreenState extends State<NoteListScreen> {
   final NoteService _noteService = NoteService();
+final FcmService _fcmService = FcmService();
 
   /// Show dialog to add a new note
   Future<void> _addNote() async {
